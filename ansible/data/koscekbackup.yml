@@ -5,7 +5,7 @@
   vars:
     pg_user: "koscek_user"
     pg_password: "koscek_password"
-    pg_database: "koscek"
+    pg_database: "koscek_v2"
     container_name: "koscek-postgres"
     backup_dir: "/home/haqqi/app/nextjs-apps/backup"
     backup_file_prefix: "koscek_backup"
