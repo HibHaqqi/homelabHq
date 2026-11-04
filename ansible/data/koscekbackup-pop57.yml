@@ -7,7 +7,7 @@
     pg_password: "koscek_password"
     pg_database: "koscek_v2"
     container_name: "koscek-postgres"
-    backup_dir: "/home/haqqi/app/nextjs-apps/backup"
+    backup_dir: "/home/pchaqqi/homelab/backup"
     backup_file_prefix: "koscek_backup"
     backup_file_suffix: ".dump"
     retention_days: 7
