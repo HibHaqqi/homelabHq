@@ -1,19 +1,21 @@
 - name: Backup koscek_v2 ke lokal .5 + kirim ke PC pop-os 192.168.1.57
   hosts: all
-  become: yes
+  # tanpa become: semua task jalan sebagai user haqqi di .5
+  # (docker group + owner backup dir), dan ssh/rsync ke .57 pakai
+  # key /home/haqqi/.ssh/id_ed25519 yang terotorisasi sebagai pchaqqi di pop-os
 
   vars:
     pg_user: "koscek_user"
     pg_password: "koscek_password"
     pg_database: "koscek_v2"
     container_name: "koscek-postgres"
-    backup_dir: "/home/pchaqqi/homelab/backup"
+    backup_dir: "/home/haqqi/app/nextjs-apps/backup"
     backup_file_prefix: "koscek_backup"
     backup_file_suffix: ".dump"
     retention_days: 7
     # Off-machine copy ke PC pop-os (mati = task ini gagal, dump lokal tetap ada)
-    remote_host: "haqqi@192.168.1.57"
-    remote_dir: "/home/haqqi/koscek-backups"
+    remote_host: "pchaqqi@192.168.1.57"
+    remote_dir: "/home/pchaqqi/koscek-backups"
     remote_retention_days: 14
 
   tasks:
