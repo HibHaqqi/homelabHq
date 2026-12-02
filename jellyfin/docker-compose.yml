@@ -3,10 +3,10 @@ services:
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=Asia/Jakarta       # WIB timezone
-      - JELLYFIN_PublishedServerUrl=http://198.168.1.5 #optional, set your actual IP or domain
+      - PUID=1000             # match ownership file config (host user haqqi) — default image baru 911 bikin SQLite readonly
+      - PGID=1000
+      - JELLYFIN_PublishedServerUrl=http://192.168.1.5 #optional, set your actual IP or domain
     volumes:
       - ./jellyfin/config:/config
       - /mnt/hdd/:/mnt/hdd
@@ -21,11 +21,9 @@ services:
       -  servarrnetwork    # Static IP, adjust to your subnet
 
   jellyseerr:
-    image: fallenbagel/jellyseerr:latest
+    image: ghcr.io/seerr-team/seerr:latest
     container_name: jellyseerr
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=Asia/Jakarta       # WIB timezone
     volumes:
       - ./jellyseerr/config:/app/config
