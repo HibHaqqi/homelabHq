@@ -151,3 +151,12 @@ __pycache__/
 .gitignore
 .git/
 
+
+# =============== RUNTIME DATA (bersih-bersih 2026-12-03) ===============
+# Isi volume container: DB, cache, MediaCover, binary — jangan ke-track
+mediaserver/*
+!mediaserver/docker-compose.yml
+jellyfin/jellyfin/config/
+jellyfin/jellyseerr/config/
+monitoring/node_exporter-*/
+N8N/pgdata/
